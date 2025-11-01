@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Upload & Gallery</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .gallery { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; }
+        .gallery img { width: 200px; height: 150px; object-fit: cover; margin: 10px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <h1>अपनी इमेज अपलोड करें</h1>
+    
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+        <input type="file" name="imageFile" accept="image/*" required>
+        <button type="submit" name="submit">Upload Image</button>
+    </form>
+
+    <hr>
+
+    <h2>इमेज गैलरी</h2>
+    <div class="gallery">
+        <?php include 'display_gallery.php'; ?>
+    </div>
+
+</body>
+</html>
